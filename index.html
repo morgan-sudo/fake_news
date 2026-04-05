@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Stop the cycle of misinformation. Learn to spot fake news, understand cognitive biases, and use the SIFT method to verify what you read online.">
+    <title>Veritas | Real News, Real Critical Thinking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #1a2c3e;
+            line-height: 1.5;
+        }
+
+        /* GLOBAL COLOR VARIABLES */
+        :root {
+            --primary-deep: #0B2B40;
+            --primary-accent: #D94A2B;
+            --secondary-gold: #F2A65A;
+            --soft-bg: #F9FBFD;
+            --card-white: #FFFFFF;
+            --text-dark: #1e2f3e;
+            --text-soft: #2c3e44;
+            --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+            --border-radius-card: 1.5rem;
+        }
+
+        /* LAYOUT */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.8rem;
+        }
+
+        /* HEADER & NAVIGATION */
+        .site-header {
+            background: var(--primary-deep);
+            backdrop-filter: blur(0px);
+            border-bottom: 3px solid var(--primary-accent);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 0.9rem 0;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: var(--secondary-gold);
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #FFFFFF 30%, #F2A65A 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-sub {
+            color: #9bb7c9;
+            font-weight: 500;
+            font-size: 0.75rem;
+            margin-left: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: #E9F1F7;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-link i {
+            margin-right: 6px;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--primary-accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* PAGE TRANSITION */
+        .page {
+            display: none;
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* HERO & TYPOGRAPHY */
+        .hero-mini {
+            background: linear-gradient(120deg, #EFF6FA 0%, #FFFFFF 100%);
+            border-radius: 2rem;
+            padding: 2rem 2rem;
+            margin: 2rem 0 2rem;
+            border-left: 6px solid var(--primary-accent);
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--primary-deep), #3b6e8b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.75rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            border-left: 4px solid var(--primary-accent);
+            padding-left: 1rem;
+            margin: 1.8rem 0 1.2rem 0;
+            color: var(--primary-deep);
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 1rem 0 0.5rem;
+            color: #1e3e52;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1.04rem;
+            color: var(--text-soft);
+            line-height: 1.6;
+        }
+
+        /* CARDS GRID */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .info-card {
+            background: var(--card-white);
+            border-radius: var(--border-radius-card);
+            padding: 1.6rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.25s;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .info-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            color: var(--primary-accent);
+            margin-bottom: 1rem;
+        }
+
+        .sift-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .sift-item {
+            background: white;
+            border-radius: 1.2rem;
+            text-align: center;
+            padding: 1.4rem 0.8rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+            border-top: 4px solid var(--secondary-gold);
+        }
+
+        /* multimedia rows */
+        .media-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .media-card {
+            flex: 1;
+            background: white;
+            border-radius: 1.4rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .media-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .media-card .card-caption {
+            padding: 1rem;
+            font-weight: 500;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .quiz-block {
+            background: var(--soft-bg);
+            border-radius: 1.8rem;
+            padding: 1.8rem;
+            margin: 2rem 0;
+            border: 1px solid #e2edf2;
+        }
+
+        .quiz-option {
+            background: white;
+            margin: 0.8rem 0;
+            padding: 0.8rem 1rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #cfdfe8;
+            font-weight: 500;
+        }
+
+        .quiz-option:hover {
+            background: #eef3f7;
+            transform: translateX(6px);
+        }
+
+        .quiz-feedback {
+            margin-top: 1rem;
+            font-weight: 600;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            display: none;
+        }
+
+        button {
+            background: var(--primary-accent);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        button:hover {
+            background: #b63a1f;
+            transform: scale(0.98);
+        }
+
+        footer {
+            background: var(--primary-deep);
+            margin-top: 3rem;
+            padding: 2rem 1rem;
+            border-radius: 2rem 2rem 0 0;
+            color: #bdd4e2;
+            text-align: center;
+        }
+
+        @media (max-width: 780px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 0 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <div class="logo-area">
+                <i class="fas fa-shield-alt logo-icon"></i>
+                <span class="logo-text">VERITAS</span>
+                <span class="logo-sub">• fact first</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a>
+                <a href="#" class="nav-link" data-page="psychology"><i class="fas fa-brain"></i> Psychology</a>
+                <a href="#" class="nav-link" data-page="sift"><i class="fas fa-magnifying-glass-chart"></i> SIFT Method</a>
+                <a href="#" class="nav-link" data-page="resources"><i class="fas fa-video"></i> Resources</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- PAGE 1: HOME -->
+        <div id="home" class="page active-page">
+            <div class="hero-mini">
+                <h1> Fake News <br> Don't share doubt. <br>Share truth.</h1>
+                <p>Every minute, millions of false stories spread across social feeds, exploiting emotions and cognitive shortcuts. But you have the power to break the cycle. Veritas equips you with simple, science-backed tools to verify before you trust.</p>
+                <i class="fas fa-arrow-down" style="color: var(--primary-accent); margin-top: 0.5rem; display: inline-block;"></i>
+            </div>
+
+            <h2>Why misinformation sticks</h2>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <i class="fas fa-heartbeat card-icon"></i>
+                    <h3>Emotional hijack</h3>
+                    <p>Fake news triggers anger, fear, or excitement — emotions that override analytical thinking. When we feel strong reactions, we are 70% more likely to share without checking.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-repeat card-icon"></i>
+                    <i class="fas fa-chalkboard-user card-icon"></i>
+                    <h3>Illusory truth effect</h3>
+                    <p>The more we see a claim, the more we believe it — regardless of facts. Repetition creates familiarity, and our brain mistakes familiarity for truth.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-users card-icon"></i>
+                    <h3>Echo chambers</h3>
+                    <p>Algorithms show us content we already agree with, reinforcing biases. Stepping out of your bubble is the first step toward digital literacy.</p>
+                </div>
+            </div>
+
+            <div class="media-row">
+                <div class="media-card">
+                    <img src="images/fakenews.png" alt="Fake news warning graphic">
+                    <div class="card-caption"><strong>Red flags:</strong> sensational headlines, lack of sources, and strange URLs.</div>
+                </div>
+                <div class="media-card">
+                    <img src="images/misinformation.jpg" alt="Misinformation reaction meme">
+                    <div class="card-caption">Stimulus & response: learn to pause before sharing.</div>
+                </div>
+            </div>
+            <p>In a world flooded with contradictory information, critical thinking is your superpower. Our short quiz will test your instincts — and help you build a stronger filter.</p>
+            <!-- mini interactive quiz on homepage -->
+            <div class="quiz-block" id="homeQuiz">
+                <h3><i class="fas fa-question-circle"></i> Quick check: which headline is likely misleading?</h3>
+                <div class="quiz-option" data-correct="true">"SHOCK: Miracle cure discovered that doctors don't want you to know"</div>
+                <div class="quiz-option" data-correct="false">"New study suggests moderate coffee intake linked to health benefits"</div>
+                <div class="quiz-option" data-correct="false">"City council approves budget for new public library"</div>
+                <button id="checkHomeQuiz">Check answer</button>
+                <div class="quiz-feedback" id="homeFeedback"></div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: PSYCHOLOGY OF FAKE NEWS -->
+        <div id="psychology" class="page">
+            <div class="hero-mini">
+                <h1>🧠 The psychology behind belief</h1>
+                <p>Why do intelligent people share fake news? It’s not about low IQ — it’s about cognitive biases engineered by social platforms and emotional design.</p>
+            </div>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <i class="fas fa-check-double card-icon"></i>
+                    <h3>Confirmation bias</h3>
+                    <p>We actively seek out information that confirms what we already believe. Fake news tailors itself perfectly to pre-existing worldviews, making it feel "true."</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-newspaper card-icon"></i>
+                    <h3>Availability heuristic</h3>
+                    <p>If a dramatic story comes to mind easily (e.g., a shocking video), we overestimate its frequency. Misinformation exploits this mental shortcut.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-share-alt card-icon"></i>
+                    <h3>Social currency</h3>
+                    <p>Sharing "insider news" makes us feel valuable. Fake news often appears exclusive, prompting viral spread before verification.</p>
+                </div>
+            </div>
+
+            <img src="images/aud1.jpg" alt="Audience perspectives on fake news" style="width:100%; border-radius: 1.5rem; margin: 1rem 0;">
+            <p>Research shows that even a single exposure to misinformation creates lingering memory traces. But being aware of these vulnerabilities is your first line of defense. The SIFT method (next page) directly counteracts each bias with actionable steps.</p>
+            <div class="media-row">
+                <div class="media-card">
+                    <img src="images/beyond_fake_news_FEATURED-3.png" alt="10 types of misleading news">
+                    <div class="card-caption">Satire, false connection, misleading content — know the spectrum.</div>
+                </div>
+                <div class="media-card">
+                    <img src="images/Teaching About Fake News cover3.jpeg" alt="Teaching about fake news">
+                    <div class="card-caption">Media literacy starts in the classroom — and on your screen.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: SIFT METHOD & LATERAL READING -->
+        <div id="sift" class="page">
+            <div class="hero-mini">
+                <h1>🔍 SIFT: Four moves to beat misinformation</h1>
+                <p>Stop. Investigate the source. Find better coverage. Trace claims back. Use lateral reading to become your own fact-checker.</p>
+            </div>
+            <div class="sift-grid">
+                <div class="sift-item"><i class="fas fa-hand-paper" style="font-size: 2rem; display: block; margin-bottom: 0.5rem;"></i> <strong>STOP</strong><br> Pause & check your emotions</div>
+                <div class="sift-item"><i class="fas fa-user-secret"></i> <strong>INVESTIGATE</strong><br> Who is behind this?</div>
+                <div class="sift-item"><i class="fas fa-newspaper"></i> <strong>FIND</strong><br> Look for trusted coverage</div>
+                <div class="sift-item"><i class="fas fa-code-branch"></i> <strong>TRACE</strong><br> Back to original context</div>
+            </div>
+            <p>Lateral reading means leaving the suspicious website and opening new tabs to see what credible sources say about the claim or the publisher. It’s the #1 skill used by professional fact-checkers. Practice it daily: before believing a viral screenshot, search for the claim + “fact check”.</p>
+            <img src="images/fake-news3.jpg" alt="Facts vs fake news" style="width:100%; border-radius: 1.5rem; margin: 1rem 0;">
+            <div class="quiz-block">
+                <h3>Test your SIFT reflex</h3>
+                <p>You see a shocking post about a celebrity death on Facebook. The account is unfamiliar. What's your first step?</p>
+                <div class="quiz-option" data-sift="correct">Open a new tab and search for the name + "fact check" or "snopes"</div>
+                <div class="quiz-option" data-sift="wrong">Share it immediately with "thoughts?" caption</div>
+                <div class="quiz-option" data-sift="wrong">Scroll through the comments to see reactions</div>
+                <button id="checkSiftQuiz">Check SIFT approach</button>
+                <div class="quiz-feedback" id="siftFeedback"></div>
+            </div>
+            <p>Studies show that lateral reading takes under 60 seconds and increases accuracy by over 80%. Embed this habit into your scrolling routine — your network will thank you.</p>
+        </div>
+
+        <!-- PAGE 4: RESOURCES + VIDEOS + REAL EXAMPLES -->
+        <div id="resources" class="page">
+            <div class="hero-mini">
+                <h1>📺 Learn with real examples</h1>
+                <p>Watch how misinformation spreads and discover trustworthy fact-checking platforms. The more you engage, the sharper your discernment.</p>
+            </div>
+            <div class="media-row">
+                <div class="media-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/cSKGa_7XJkg" title="How to spot fake news" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-caption">How to spot fake news in 3 minutes — practical tips.</div>
+                </div>
+                <div class="media-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/zBuEV6FXPVI" title="Fake news and your brain" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-caption">Neuroscience of misinformation: why we fall for lies.</div>
+                </div>
+            </div>
+            <h2>Fact-checking tool kit</h2>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <i class="fas fa-globe card-icon"></i>
+                    <h3>Snopes / PolitiFact</h3>
+                    <p>Use these databases to debunk urban legends and political claims instantly. Bookmark them on your phone.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-camera card-icon"></i>
+                    <h3>Reverse image search</h3>
+                    <p>Google Images or TinEye can reveal if a photo has been taken out of context or digitally altered.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-newspaper card-icon"></i>
+                    <h3>Media Bias Chart</h3>
+                    <p>Understand where your favorite news sources fall on the reliability spectrum.</p>
+                </div>
+            </div>
+            <img src="images/Insta Fake News.png" alt="Social media fake news example" style="width:100%; border-radius: 1rem; margin: 1rem 0;">
+            <p>Real-world example: in 2024 a fabricated quote from a politician went viral. Within minutes, fact-checkers used lateral reading and traced it to a parody account. By sharing the verified truth, the misinformation was stopped. You can be that filter in your own circles.</p>
+            <div class="quiz-block">
+                <h3>Final challenge</h3>
+                <p>What’s the most effective way to combat fake news in your group chat?</p>
+                <div class="quiz-option" data-resource="correct">Politely share a link to a fact-check + explain SIFT briefly.</div>
+                <div class="quiz-option" data-resource="wrong">Block the person and ignore.</div>
+                <div class="quiz-option" data-resource="wrong">Share a meme making fun of them.</div>
+                <button id="checkResourceQuiz">Show best practice</button>
+                <div class="quiz-feedback" id="resourceFeedback"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p><i class="fas fa-brain"></i> Think critically. Verify always. <i class="fas fa-shield-heart"></i></p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">© 2025 Veritas — evidence-based media literacy for everyone. All content for educational use.</p>
+    </footer>
+
+    <script>
+        // navigation logic
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        function activatePage(pageId) {
+            pages.forEach(page => {
+                page.classList.remove('active-page');
+                if(page.id === pageId) page.classList.add('active-page');
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('data-page') === pageId) link.classList.add('active');
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageName = link.getAttribute('data-page');
+                if(pageName) activatePage(pageName);
+            });
+        });
+
+        // HOME QUIZ
+        const homeCheckBtn = document.getElementById('checkHomeQuiz');
+        const homeFeedback = document.getElementById('homeFeedback');
+        if(homeCheckBtn) {
+            homeCheckBtn.addEventListener('click', () => {
+                const selected = document.querySelector('#homeQuiz .quiz-option[data-correct="true"]');
+                const isSelected = selected && selected.classList.contains('quiz-option');
+                if(isSelected && window.getComputedStyle(selected).backgroundColor !== 'rgb(238, 243, 247)') {
+                    // if not visually indicated, just check
+                }
+                // get any selected? we want to ensure user clicks correct option visually
+                let correctClicked = false;
+                const options = document.querySelectorAll('#homeQuiz .quiz-option');
+                options.forEach(opt => {
+                    opt.style.background = '';
+                    if(opt.getAttribute('data-correct') === 'true' && opt.classList.contains('quiz-highlight')) correctClicked = true;
+                });
+                const highlighted = document.querySelector('#homeQuiz .quiz-highlight');
+                if(highlighted && highlighted.getAttribute('data-correct') === 'true') {
+                    homeFeedback.style.display = 'block';
+                    homeFeedback.innerHTML = '✅ Perfect! Emotional all-caps "shock cure" headlines are classic misinformation hooks. Trust credible studies with nuance.';
+                    homeFeedback.style.background = '#dff0e6';
+                    homeFeedback.style.color = '#145c33';
+                } else {
+                    homeFeedback.style.display = 'block';
+                    homeFeedback.innerHTML = '⚠️ The correct red flag is "SHOCK: Miracle cure..." — sensational, absolutist language without sources. Always be skeptical of emotional hype.';
+                    homeFeedback.style.background = '#ffe6e5';
+                    homeFeedback.style.color = '#a1301a';
+                }
+            });
+        }
+
+        // enable highlight on quiz options (all pages)
+        const allQuizOptions = document.querySelectorAll('.quiz-option');
+        allQuizOptions.forEach(opt => {
+            opt.addEventListener('click', function(e) {
+                const parent = this.closest('.quiz-block');
+                if(parent) {
+                    parent.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('quiz-highlight'));
+                }
+                this.classList.add('quiz-highlight');
+            });
+        });
+
+        // SIFT quiz
+        const siftBtn = document.getElementById('checkSiftQuiz');
+        const siftFeedbackDiv = document.getElementById('siftFeedback');
+        if(siftBtn) {
+            siftBtn.addEventListener('click', () => {
+                const selected = document.querySelector('#sift .quiz-highlight');
+                if(selected && selected.getAttribute('data-sift') === 'correct') {
+                    siftFeedbackDiv.style.display = 'block';
+                    siftFeedbackDiv.innerHTML = '✔️ Correct! Lateral reading (opening new tabs) is the most effective SIFT move before believing anything.';
+                    siftFeedbackDiv.style.background = '#dff0e6';
+                } else {
+                    siftFeedbackDiv.style.display = 'block';
+                    siftFeedbackDiv.innerHTML = '❌ Not quite. The best first step is to leave the source and investigate via search. Stop, then investigate.';
+                    siftFeedbackDiv.style.background = '#ffe6e5';
+                }
+            });
+        }
+
+        // resource quiz final
+        const resourceBtn = document.getElementById('checkResourceQuiz');
+        const resourceFeedbackDiv = document.getElementById('resourceFeedback');
+        if(resourceBtn) {
+            resourceBtn.addEventListener('click', () => {
+                const selected = document.querySelector('#resources .quiz-highlight');
+                if(selected && selected.getAttribute('data-resource') === 'correct') {
+                    resourceFeedbackDiv.style.display = 'block';
+                    resourceFeedbackDiv.innerHTML = '🏆 Yes! Sharing fact-checked info with empathy helps friends grow media literacy. You break the chain politely.';
+                    resourceFeedbackDiv.style.background = '#dff0e6';
+                } else {
+                    resourceFeedbackDiv.style.display = 'block';
+                    resourceFeedbackDiv.innerHTML = '📢 The kindest and most effective approach is calmly sharing a credible fact-check and SIFT overview. Confrontation rarely works.';
+                    resourceFeedbackDiv.style.background = '#ffe6e5';
+                }
+            });
+        }
+
+        // optional: ensure all images exist with fallback styling if missing? but images are in folder.
+        console.log("Veritas — Stop fake news. Navigate with confidence.");
+    </script>
+</body>
+</html>
